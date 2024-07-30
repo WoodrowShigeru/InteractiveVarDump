@@ -2,7 +2,7 @@
 /**
  * InteractiveVarDump
  *
- * @copyright "Copyright" © 2016-2023
+ * @copyright "Copyright" © 2016-2024
  * @author Rafael Cieslik <woodrow.shigeru@gmx.net>
  */
 
