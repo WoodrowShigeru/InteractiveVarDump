@@ -1,8 +1,6 @@
 <?php
 
 namespace InteractiveVarDump;
-//
-// decision: we don't use namespaces, for spl_autoload_register() to work.
 
 
 /**
@@ -13,13 +11,10 @@ namespace InteractiveVarDump;
 class InteractiveVarDump {
 
 	/**
-	 * @var boolean $is_initialized
+	 * @var bool $is_initialized
 	 *   Whether the library has been initalized yet.
 	 */
-	private static $is_initialized = FALSE;
-
-	// decision: not using type casting on class properties in order to avoid
-	//   dependency on PHP 8.
+	private static bool $is_initialized = FALSE;
 
 
 
@@ -32,42 +27,42 @@ class InteractiveVarDump {
 	 * @param mixed $subject
 	 *   The variable to dump.
 	 *
-	 * @param string|null $pretext
+	 * @param ?string $pretext
 	 *   Optional message to preface the dump with. The pretext is never part
 	 *   of the returned value of the `return` configuration.
 	 *
-	 * @param array $config
+	 * @param mixed[]|null $config
 	 *   Optional configuration for further control. See README for further
 	 *   info.
 	 *
-	 * @return Tree|null
+	 * @return ?Tree
 	 *   Returns or prints, depending on `return` configuration.
 	 */
-	public static function dump( $subject, string $pretext = NULL, array $config = NULL ) {
+	public static function dump( mixed $subject, ?string $pretext = NULL, ?array $config = NULL ): ?Tree {
 
-		if (!self::$is_initialized) {
-			self::$is_initialized = TRUE;
+		if (!static::$is_initialized) {
+			$portablify = fn(string $path): string => str_replace('/', DIRECTORY_SEPARATOR, $path);
+			$dir = __DIR__ .'/../';
 
-			// apply necessary includes. Doesn't matter where in the DOM you are
-			// (in DEV environments).
-
-			$dir = dirname(__FILE__) .'/../';
+			// apply necessary includes. Doesn't matter where in the DOM you are (in DEV environments).
 
 			echo '<style type="text/css">';
-			include $dir .'css/style.min.css';
+				include $portablify($dir .'css/style.min.css');
 			echo '</style>';
 
 			echo '<script>';
-				include $dir .'js/jquery.js';
+				include $portablify($dir .'js/jquery.js');
 			echo '</script>';
 
 			echo '<script>';
-				include $dir .'js/debounce.min.js';
+				include $portablify($dir .'js/debounce.min.js');
 			echo '</script>';
 
 			echo '<script>';
-				include $dir .'js/script.js';
+				include $portablify($dir .'js/script.js');
 			echo '</script>';
+
+			static::$is_initialized = TRUE;
 		}
 
 		if (isset($pretext)) {
@@ -91,12 +86,12 @@ class InteractiveVarDump {
 	 * @param mixed $subject
 	 *   The variable to dump.
 	 *
-	 * @param string $pretext
+	 * @param ?string $pretext
 	 *   Optional message to prefix the dump with.
 	 *
-	 * @return null
+	 * @return void
 	 */
-	public static function simple( $subject, $pretext = FALSE ) {
+	public static function simple( mixed $subject, ?string $pretext = NULL ) {
 
 		if ($pretext) {
 			echo $pretext .':<br />';
