@@ -4,7 +4,8 @@
 ## 1.3.4-dev
 *(ø)*
 
-* ø
+* todo: escape values. This example string breaks the layout … and frankly, also the tree DOM, naturally.
+	* `" disabled><a href="https`
 
 
 　​
