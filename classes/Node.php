@@ -229,7 +229,7 @@ class Node {
 		// kick the static stuff (for child classes), we don't need it.
 		foreach ($tmp as $property) {
 			if (!$property->isStatic()) {
-				array_push($reflective_properties, $property);
+				$reflective_properties[] = $property;
 			}
 		}
 		unset($tmp);

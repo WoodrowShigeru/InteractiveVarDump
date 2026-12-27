@@ -178,23 +178,23 @@ class Tree {
 		}
 
 		return strtr(
-			'<div class="__class"
-				data-ivd-color-mode="__colormode"
-				data-ivd-indent-level="__indentlevel"
-				style="__style"
+			'<div class="––class"
+				data-ivd-color-mode="––colormode"
+				data-ivd-indent-level="––indentlevel"
+				style="––style"
 			>'
 		.		'<span class="ivd__dismiss">&times;</span>'
 		.		'<span class="ivd__z-indexer-start"
 					title="Adjust z-index"
 				>z</span>'
-		.		'<div class="ivd__root-wrapper">__root</div>'
+		.		'<div class="ivd__root-wrapper">––root</div>'
 		.	'</div><!-- /.ivd__tree -->', [
 
-			'__class'		=> implode('  ', $classes),
-			'__colormode'	=> ivd_e($this->color_mode),
-			'__indentlevel'	=> ivd_e($this->indent),
-			'__style'		=> $style,
-			'__root'		=> $this->root->render()
+			'––class'		=> implode('  ', $classes),
+			'––colormode'	=> ivd_e($this->color_mode),
+			'––indentlevel'	=> ivd_e($this->indent),
+			'––style'		=> $style,
+			'––root'		=> $this->root->render()
 		]);
 	}
 

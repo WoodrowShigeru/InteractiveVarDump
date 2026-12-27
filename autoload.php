@@ -7,6 +7,7 @@
  */
 
 use InteractiveVarDump\Ivd;
+use InteractiveVarDump\Node;
 use InteractiveVarDump\Tree;
 
 require_once str_replace('/', DIRECTORY_SEPARATOR, __DIR__ .'/vendor/autoload.php');
@@ -99,10 +100,7 @@ if (function_exists('ivd_e')) {
 
 			case is_string($var): {
 				return htmlspecialchars(
-					$var,
-					ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401,
-					System::ENCODING_UTF8,
-					FALSE
+					$var, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8', FALSE
 				);
 			}
 
