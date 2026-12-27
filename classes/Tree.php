@@ -190,11 +190,11 @@ class Tree {
 		.		'<div class="ivd__root-wrapper">––root</div>'
 		.	'</div><!-- /.ivd__tree -->', [
 
-			'––class'		=> implode('  ', $classes),
+			'––class'		=> ivd_raw(implode('  ', $classes)),
 			'––colormode'	=> ivd_e($this->color_mode),
 			'––indentlevel'	=> ivd_e($this->indent),
-			'––style'		=> $style,
-			'––root'		=> $this->root->render()
+			'––style'		=> ivd_raw($style),
+			'––root'		=> ivd_raw($this->root->render()),
 		]);
 	}
 

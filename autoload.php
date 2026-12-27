@@ -111,3 +111,35 @@ if (function_exists('ivd_e')) {
 	}
 }
 
+
+
+
+
+
+
+if (function_exists('ivd_raw')) {
+	trigger_error(
+		'"ivd_raw" function already exists. Could not add shortcut.',
+		E_USER_WARNING
+	);
+
+} else {
+	/**
+	 * Conscious choice not to escape.
+	 *
+	 * This is just about silent communication with other developers (including older selfs).
+	 *
+	 * @since 1.4.0
+	 *
+	 * @param mixed $var
+	 *   Irrelephant.
+	 *
+	 * @return mixed
+	 *   Returns unchanged.
+	 */
+	function ivd_raw( mixed $var ): string {
+
+		return $var;
+	}
+}
+

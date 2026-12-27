@@ -31,7 +31,7 @@ Download the zip / tarball and unpack it, then `require` or `include` the file `
 If you prefer working with classes:
 
 ```php
-require_once InteractiveVarDump/autoload.php;
+require_once 'InteractiveVarDump/autoload.php';
 
 $user = get_user();
 

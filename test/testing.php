@@ -65,9 +65,9 @@ if (!in_array($color_mode, Tree::COLOR_MODES)) {
 	<?php
 // ----------------
 // testing the class method way to call it.
-Ivd::dump('easy text', "test #1", array(
+Ivd::dump('easy text', "test #1", [
 	'color' => $color_mode,
-));
+]);
 
 
 
@@ -75,31 +75,31 @@ include './testing-02.inc.php';
 
 
 // ----------------
-$ray = array(
-	'CheeseCake'		=> array(
+$ray = [
+	'CheeseCake'		=> [
 		'tastes'	=> 'more delicious',
-	),
-	'StrawberryCake'	=> array(
+	],
+	'StrawberryCake'	=> [
 		'tastes'	=> 'delicious',
-	),
-	'Favorites'	=> array(
+	],
+	'Favorites'	=> [
 		'game'	=> "Kirby's Dream Course",
-	),
-);
+	],
+];
 $ray = json_encode($ray, 0, 8);
 $specialed = htmlspecialchars($ray);
 $filvared = filter_var($ray, FILTER_SANITIZE_STRING);		// ↯ outdated `@since 1.4.0`.
-ivd(array(
+ivd([
 	'input' => $ray,
 	'specialed' => $specialed,
 	'filvared' => $filvared,
-), "entities test", array(
+], "entities test", [
 	'color' => $color_mode,
-));
+]);
 
 echo "<p><i>using ivd to test ENT_QUOTES leads to misleading and confusing results.</i><br />
 note how the 202 decoded becomes 130 whereas it should be 126.</p>";
-qvd(array(
+qvd([
 	'input' => $ray,
 	'specialed' => $specialed,
 	'specialed-decoded-wo-entquotes' => html_entity_decode($specialed),
@@ -107,17 +107,17 @@ qvd(array(
 	'filvared' => $filvared,
 	'filvared-decoded-wo-entquotes' => html_entity_decode($filvared),
 	'filvared-decoded-w-entquotes' => html_entity_decode($filvared, ENT_QUOTES),
-));
+]);
 
 $input = "Kirby's Dream Course";
 $filvared = filter_var($input, FILTER_SANITIZE_STRING);
-ivd(array(
+ivd([
 	'input' => $input,
 	'filvared' => $filvared,
-), "directly", array(
+], "directly", [
 	'color' => $color_mode,
 	'z_index' => 12,
-));
+]);
 
 
 
@@ -132,16 +132,42 @@ ivd(NULL, "null must still work");
 
 // ----------------
 
-$myo = array(
+$myo = [
 	'filligreen',
 	'0' => 'but this is something else.',
-);
+];
 
-ivd($myo, "Numeric vs. quoted array keys", array(
+ivd($myo, "Numeric vs. quoted array keys", [
 	'color' => $color_mode,
-));
+]);
 //
 // Note: it only has one item.
+
+
+// ----------------
+
+$test_html = "<ul> <li>Lunes</li> <li>Martes</li> <li>Miercoles</li> </ul>";
+
+// raw string as scalar.
+ivd('" disabled><a href="https', "Dumping this should not distortingly create a link in the subsequent HTML.");
+echo $test_html;
+
+
+// array.
+ivd(['" disabled><a href="https' => 'martha'], "In arrays any different? (key)");
+echo $test_html;
+
+ivd(['martha' => '" disabled><a href="https'], "In arrays any different? (value)");
+echo $test_html;
+
+
+// object.
+$rushjet1 = new stdClass();
+$rushjet1->{'" disabled><a href="https'} = 'martha';
+$rushjet1->martha = '" disabled><a href="https';
+
+ivd($rushjet1, "objects (value)");
+echo $test_html;
 
 
 // ----------------
