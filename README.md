@@ -39,7 +39,7 @@ $user = get_user();
 InteractiveVarDump::dump($user);
 
 // Variant #2:
-IVD::dump($user);
+Ivd::dump($user);
 
 // Variant #3:
 ivd($user);
@@ -112,7 +112,7 @@ If, in rare cases, you wish to skip the CSS and JavaScript includes, you can use
 
 ```php
 qvd($my_var);
-IVD::simple($my_var);
+Ivd::simple($my_var);
 
 // →
 echo '<pre style="white-space: pre-wrap;">'; var_dump($my_var); echo '</pre><br />';
@@ -161,6 +161,6 @@ Option | Type | Default | Description
 
 ## Depencendies
 
-* PHP 7.4
+* PHP 8.5.14
 * [jQuery](https://github.com/jquery/jquery) v1.11.0
 

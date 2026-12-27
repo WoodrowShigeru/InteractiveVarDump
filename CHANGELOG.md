@@ -4,7 +4,7 @@
 ## 1.3.4-dev / 1.4.0-dev
 *(ø)* / (( 2026-12-27 ))
 
-* switched / upgraded to php8 support.
+* Upgraded to PHP 8.5.14 support.
 * todo: escape values. This example string breaks the layout … and frankly, also the tree DOM, naturally.
 	* `" disabled><a href="https`
 * todo update docs.

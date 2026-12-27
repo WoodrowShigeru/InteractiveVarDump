@@ -88,7 +88,7 @@ $ray = array(
 );
 $ray = json_encode($ray, 0, 8);
 $specialed = htmlspecialchars($ray);
-$filvared = filter_var($ray, FILTER_SANITIZE_STRING);
+$filvared = filter_var($ray, FILTER_SANITIZE_STRING);		// ↯ outdated `@since 1.4.0`.
 ivd(array(
 	'input' => $ray,
 	'specialed' => $specialed,
