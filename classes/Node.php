@@ -3,9 +3,6 @@
 namespace InteractiveVarDump;
 
 use ReflectionObject;
-//
-// decision: since we are not using namespaces other than the default global one, we don't need to
-//   use this alias either.
 
 
 /**
@@ -21,42 +18,41 @@ class Node {
 	;
 
 
-
 	/**
 	 * @var string $type
 	 *   The type of the current node value.
 	 */
-	private $type = '';
+	private string $type = '';
 
 	/**
 	 * @var string $classname
 	 *   The classname for objects.
 	 */
-	private $classname = '';
+	private string $classname = '';
 
 	/**
 	 * @var mixed $obj
 	 *   The raw value of the current Node.
 	 */
-	private $obj = NULL;
+	private mixed $obj = NULL;
 
 	/**
-	 * @var boolean $is_flat
+	 * @var bool $is_flat
 	 *   Whether the current Node value is scalar or not.
 	 */
-	private $is_flat = TRUE;	// = scalar or NULL
+	private bool $is_flat = TRUE;		// = scalar or NULL
 
 	/**
-	 * @var integer $max_depth
+	 * @var int $max_depth
 	 *   The maximum depth carried over from the parent Tree object.
 	 */
-	private $max_depth = 10;
+	private int $max_depth = 10;
 
 	/**
-	 * @var integer $current_depth
+	 * @var int $current_depth
 	 *   The tree depth of the current Node.
 	 */
-	private $current_depth = 0;
+	private int $current_depth = 0;
 
 
 
@@ -68,15 +64,15 @@ class Node {
 	 * @param mixed $subject
 	 *   The variable or sub-variable to process.
 	 *
-	 * @param integer $max_depth
-	 *   The maximum recursion depth.
+	 * @param ?int $max_depth
+	 *   Optional. The maximum recursion depth.
 	 *
-	 * @param integer $current_depth
+	 * @param ?int $current_depth
 	 *   The current recursion depth.
 	 *
 	 * @return Node
 	 */
-	public function __construct( $subject, int $max_depth = 10, int $current_depth = 0 ) {
+	public function __construct( mixed $subject, ?int $max_depth = 10, ?int $current_depth = 0 ) {
 
 		$this->type = isset($subject)   ? gettype($subject)   : 'null';
 
@@ -429,7 +425,7 @@ class Node {
 	 *
 	 * @return mixed
 	 */
-	public function getObject() {
+	public function getObject(): mixed {
 
 		return $this->obj;
 	}
@@ -442,7 +438,7 @@ class Node {
 	 *
 	 * @return string
 	 */
-	public function getType() {
+	public function getType(): string {
 
 		return $this->type;
 	}
@@ -455,7 +451,7 @@ class Node {
 	 *
 	 * @return string
 	 */
-	public function getClassname() {
+	public function getClassname(): string {
 
 		return $this->classname;
 	}
@@ -466,9 +462,9 @@ class Node {
 	 *
 	 * @since 1.0.1
 	 *
-	 * @return boolean
+	 * @return bool
 	 */
-	public function isFlat() {
+	public function isFlat(): bool {
 
 		return $this->is_flat;
 	}
