@@ -5,17 +5,17 @@
  * Solely for testing; just put it with the regular classes.
  */
 class MyProduct {
-	private $ID = NULL;
-	private $title = NULL;
-	private $price = NULL;
-	public  $is_promo = FALSE;
+	private ?int $ID = NULL;
+	private ?string $title = NULL;
+	private ?string $price = NULL;
+	public  bool $is_promo = FALSE;
 
-	function __construct( $data ) {
-		$this->ID = $data['ID'];
-		$this->title = $data['title'];
-		$this->price = $data['price'];
+	function __construct( array $data ) {
+		$this->ID = $data['ID'] ?? NULL;
+		$this->title = $data['title'] ?? NULL;
+		$this->price = $data['price'] ?? NULL;
 		
-		if (isset($data['is_promo']) && is_bool($data['is_promo'])) {
+		if (is_bool($data['is_promo'] ?? NULL)) {
 			$this->is_promo = $data['is_promo'];
 		}
 	}

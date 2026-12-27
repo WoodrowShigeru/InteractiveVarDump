@@ -20,10 +20,10 @@
 // ----------------
 class Test03 {
 
-	private $a_string = '';
-	private $b_int = 4;
-	private $c_int;
-	private $d_string;
+	private string $a_string = '';
+	private int $b_int = 4;
+	private int $c_int;
+	private string $d_string;
 
 	// don't do this. This requires PHP 8 – I want to stay compatible with 7.4.
 //	private string $a_string = '';

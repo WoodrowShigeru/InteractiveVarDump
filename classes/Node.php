@@ -274,9 +274,6 @@ class Node {
 
 
 		foreach($reflective_properties as $property) {
-			// make protected and private properties readable.
-			$property->setAccessible(true);
-
 			// prepare key string.
 			$key_string = '';
 			$ppp = '';
