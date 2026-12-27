@@ -149,7 +149,7 @@ ivd($myo, "Numeric vs. quoted array keys", [
 $test_html = "<ul> <li>Lunes</li> <li>Martes</li> <li>Miercoles</li> </ul>";
 
 // raw string as scalar.
-ivd('" disabled><a href="https', "Dumping this should not distortingly create a link in the subsequent HTML.");
+ivd('" disabled><a href="https', "Dumping this should not distortingly create a link in the subsequent HTML");
 echo $test_html;
 
 

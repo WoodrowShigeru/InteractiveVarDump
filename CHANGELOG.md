@@ -2,10 +2,11 @@
 # Change Log
 
 ## 1.3.4-dev / 1.4.0-dev
-*(ø)* / (( 2026-12-27 ))
+*(ø)*
 
 * Upgraded to PHP 8.5.14 support.
 * Escaped more.
+* -- (( 2026-12-27 ))
 
 
 　​
