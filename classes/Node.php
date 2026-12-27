@@ -104,8 +104,7 @@ class Node {
 	/**
 	 * Render the node.
 	 *
-	 * @since version 1.0.1: as display()
-	 * @since version 1.3.0: renamed to render()
+	 * @since 1.0.1
 	 *
 	 * @return void
 	 */
@@ -151,7 +150,7 @@ class Node {
 	/**
 	 * Render an array node.
 	 *
-	 * @since version 1.3.0
+	 * @since 1.3.0
 	 *
 	 * @return void
 	 */
@@ -218,7 +217,7 @@ class Node {
 	/**
 	 * Render an object node.
 	 *
-	 * @since version 1.3.0
+	 * @since 1.3.0
 	 *
 	 * @return void
 	 */
@@ -359,7 +358,7 @@ class Node {
 	/**
 	 * Render a scalar node.
 	 *
-	 * @since version 1.3.0
+	 * @since 1.3.0
 	 *
 	 * @return void
 	 */
@@ -426,48 +425,51 @@ class Node {
 	/**
 	 * Get the $obj property.
 	 *
-	 * @since version 1.0.1: as get_object()
-	 * @since version 1.3.0: renamed to getObject()
+	 * @since 1.0.1
 	 *
 	 * @return mixed
 	 */
 	public function getObject() {
+
 		return $this->obj;
 	}
+
 
 	/**
 	 * Get the $type property.
 	 *
-	 * @since version 1.0.1: as get_type()
-	 * @since version 1.3.0: renamed to getType()
+	 * @since 1.0.1
 	 *
 	 * @return string
 	 */
 	public function getType() {
+
 		return $this->type;
 	}
+
 
 	/**
 	 * Get the $classname property.
 	 *
-	 * @since version 1.0.1: as get_classname()
-	 * @since version 1.3.0: renamed to getClassname()
+	 * @since 1.0.1
 	 *
 	 * @return string
 	 */
 	public function getClassname() {
+
 		return $this->classname;
 	}
+
 
 	/**
 	 * Get the $is_flat property.
 	 *
-	 * @since version 1.0.1: as are_you_flat()
-	 * @since version 1.3.0: renamed to isFlat()
+	 * @since 1.0.1
 	 *
 	 * @return boolean
 	 */
 	public function isFlat() {
+
 		return $this->is_flat;
 	}
 }

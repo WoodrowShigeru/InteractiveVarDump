@@ -6,7 +6,7 @@ namespace InteractiveVarDump;
 /**
  * Wrapper class for actual calls.
  *
- * @since version 1.3.0
+ * @since 1.3.0
  */
 class InteractiveVarDump {
 
@@ -35,10 +35,10 @@ class InteractiveVarDump {
 	 *   Optional configuration for further control. See README for further
 	 *   info.
 	 *
-	 * @return ?Tree
+	 * @return ?Node
 	 *   Returns or prints, depending on `return` configuration.
 	 */
-	public static function dump( mixed $subject, ?string $pretext = NULL, ?array $config = NULL ): ?Tree {
+	public static function dump( mixed $subject, ?string $pretext = NULL, ?array $config = NULL ): ?Node {
 
 		if (!static::$is_initialized) {
 			$portablify = fn(string $path): string => str_replace('/', DIRECTORY_SEPARATOR, $path);
@@ -69,13 +69,16 @@ class InteractiveVarDump {
 			echo $pretext .':<br />';
 		}
 
+
 		$tree = new Tree($subject, $config);
+
 		if (($config['return'] ?? FALSE) === TRUE) {
 			return $tree->get();
-
-		} else {
-			echo $tree->render();
 		}
+
+		echo $tree->render();
+
+		return NULL;
 	}
 
 

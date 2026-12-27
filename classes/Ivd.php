@@ -6,7 +6,7 @@ namespace InteractiveVarDump;
 /**
  * Custom alias done the stupid way.
  *
- * @since version 1.3.1
+ * @since 1.3.1
  */
 class Ivd extends InteractiveVarDump {}
 

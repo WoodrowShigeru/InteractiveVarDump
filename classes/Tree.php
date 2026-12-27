@@ -14,42 +14,41 @@ class Tree {
 	const COLOR_MODE_NONE	= 'none';
 
 
-
 	/**
-	 * @var Node|null $root
+	 * @var Node $root
 	 *   The root node.
 	 */
-	private $root = NULL;
+	private Node $root;
 
 	/**
 	 * @var string $color_mode
 	 *   The current color-mode of the tree.
 	 */
-	private $color_mode = self::COLOR_MODE_ALL;
+	private string $color_mode = self::COLOR_MODE_ALL;
 
 	/**
-	 * @var integer $max_depth
+	 * @var int $max_depth
 	 *   The current threshold value to prevent too deep nesting.
 	 */
-	private $max_depth = 10;
+	private int $max_depth = 10;
 
 	/**
-	 * @var integer $indent
+	 * @var int $indent
 	 *   The current indentation level.
 	 */
-	private $indent = 0;
+	private int $indent = 0;
 
 	/**
-	 * @var boolean $plz_start_collapsed
+	 * @var bool $plz_start_collapsed
 	 *   Whether to start collapsed.
 	 */
-	private $plz_start_collapsed = FALSE;
+	private bool $plz_start_collapsed = FALSE;
 
 	/**
-	 * @var integer|null $z_index
+	 * @var ?int $z_index
 	 *   An optional starting z-index value.
 	 */
-	private $z_index = NULL;
+	private ?int $z_index = NULL;
 
 
 
@@ -61,12 +60,12 @@ class Tree {
 	 * @param mixed $subject
 	 *   The variable to dump.
 	 *
-	 * @param array|null $config
+	 * @param mixed[]|null $config
 	 *   Optional configuration.
 	 *
 	 * @return Tree
 	 */
-	public function __construct( $subject, array $config = NULL ) {
+	public function __construct( mixed $subject, ?array $config = NULL ) {
 
 		// normalize config.
 		if (!isset($config)) {
@@ -154,8 +153,7 @@ class Tree {
 	/**
 	 * Render the tree.
 	 *
-	 * @since version 1.0.1: as display()
-	 * @since version 1.3.0: renamed to render()
+	 * @since 1.0.1
 	 *
 	 * @return void
 	 */
@@ -168,7 +166,7 @@ class Tree {
 			array_push($classes, 'ivd--start-collapsed');
 		}
 
-		if ($this->z_index !== NULL) {
+		if (isset($this->z_index)) {
 			$style = sprintf('z-index: %d;', $this->z_index);
 		}
 
@@ -201,12 +199,12 @@ class Tree {
 	/**
 	 * Get the tree as a variable instead of rendering it.
 	 *
-	 * @since version 1.1
+	 * @since 1.1
 	 *
 	 * @return Node
 	 *   Returns the root node.
 	 */
-	public function get() {
+	public function get(): Node {
 
 		return $this->root;
 	}
