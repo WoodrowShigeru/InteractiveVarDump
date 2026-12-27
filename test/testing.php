@@ -6,6 +6,7 @@
 
 
 use InteractiveVarDump\Ivd;
+use InteractiveVarDump\Tree;
 
 
 ini_set('display_errors', 1);
@@ -22,10 +23,9 @@ require_once "./latest/autoload.php";
 // "responsive".
 $is_responsive = isset($_REQUEST['responsive']);
 
-$valid_color_modes = array('all', 'link', 'box', 'none');
 $color_mode = $_REQUEST['color'] ?? '';
-if (!in_array($color_mode, $valid_color_modes)) {
-	$color_mode = 'all';
+if (!in_array($color_mode, Tree::COLOR_MODES)) {
+	$color_mode = Tree::COLOR_MODE_ALL;
 }
 
 ?><!DOCTYPE html>

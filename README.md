@@ -92,14 +92,14 @@ Example #4:
 
 ```php
 foreach ($rows as $row) {
-	ivd($row, 'row', array('indent' => 0));
+	ivd($row, 'row', ['indent' => 0]);
 
 	foreach ($row as $field => $value) {
-		ivd(array(
+		ivd([
 			'field' => $field,
 			'formatted' => formatter($value),
 
-		), 'each value', array('indent' => 1));
+		], 'each value', ['indent' => 1]);
 		// …
 	}
 }

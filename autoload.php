@@ -68,9 +68,9 @@ if (function_exists('qvd')) {
 
 
 
-if (function_exists('qvd')) {
+if (function_exists('ivd_e')) {
 	trigger_error(
-		'"qvd" function already exists. Could not add shortcut.',
+		'"ivd_e" function already exists. Could not add shortcut.',
 		E_USER_WARNING
 	);
 

@@ -13,6 +13,13 @@ class Tree {
 	const COLOR_MODE_BOX	= 'box';
 	const COLOR_MODE_NONE	= 'none';
 
+	const COLOR_MODES	= [
+		self::COLOR_MODE_ALL,
+		self::COLOR_MODE_LINK,
+		self::COLOR_MODE_BOX,
+		self::COLOR_MODE_NONE,
+	];
+
 
 	/**
 	 * @var Node $root

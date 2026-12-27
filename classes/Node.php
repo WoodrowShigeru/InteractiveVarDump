@@ -223,7 +223,7 @@ class Node {
 
 		// be prepared.
 		$reflection = new ReflectionObject($this->obj);
-		$reflective_properties = array();
+		$reflective_properties = [];
 		$tmp = $reflection->getProperties();
 
 		// kick the static stuff (for child classes), we don't need it.

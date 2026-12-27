@@ -12,36 +12,36 @@ $user = new stdClass();
 
 $user->ID = 2;
 $user->name = 'Jill Doe';
-$user->friends = array(
+$user->friends = [
 	'Summer',
 	'Winter',
 	'Spring',
 	'Falls',
-);
-$user->address = array(
+];
+$user->address = [
 	'Street' => 'Main Street',
 	'Street no.' => '42a',
 	'Zip code' => 6788,
 	'City' => 'Honolulu',
-);
-$user->shopping_cart = array(
-	new MyProduct(array(
+];
+$user->shopping_cart = [
+	new MyProduct([
 		'ID' => 9288,
 		'title' => 'Green Socks',
 		'price' => '7.99',
-	)),
-	new MyProduct(array(
+	]),
+	new MyProduct([
 		'ID' => 412892,
 		'title' => 'Winter Pants',
 		'price' => '34.99',
-	)),
-	new MyProduct(array(
+	]),
+	new MyProduct([
 		'ID' => 2882,
 		'title' => 'Mysterious Scarf',
 		'price' => '109.99',
 		'is_promo' => TRUE,
-	)),
-);
+	]),
+];
 
 
 ivd($user, '$user');

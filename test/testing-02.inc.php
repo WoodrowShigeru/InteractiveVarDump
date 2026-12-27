@@ -8,51 +8,51 @@ $myo = new stdClass();
 
 $myo->feet = 2;
 $myo->name = 'Yesterday';
-$myo->hands = array(
+$myo->hands = [
 	'left' => 'Hannah',
 	'right' => 'Bertha',
-);
+];
 
 $myo->favorite_website = new stdClass();
 $myo->favorite_website->name = 'Favslist';
 $myo->favorite_website->url = 'http://www.favslist.com/';
-$myo->favorite_website->users = array(
+$myo->favorite_website->users = [
 	13 => new stdClass(),
 	115 => new stdClass(),
-);
+];
 $myo->favorite_website->users[13]->name = 'WoodrowShigeru';
 $myo->favorite_website->users[13]->ID = 13;
-$myo->favorite_website->users[13]->avatar = array(
+$myo->favorite_website->users[13]->avatar = [
 	'ID' => 7809,
 	'url-thumbnail' => 'http://image-7809.small.jpg',
 	'url-full' => 'http://image-7809.large.jpg',
-);
+];
 $myo->favorite_website->users[115]->name = 'Husky Wing';
 $myo->favorite_website->users[115]->ID = 115;
-$myo->favorite_website->users[115]->avatar = array(
+$myo->favorite_website->users[115]->avatar = [
 	'ID' => 19282,
 	'url-thumbnail' => 'http://image-19282.small.jpg',
 	'url-full' => 'http://image-19282.large.jpg',
-);
+];
 
-$myo->favorite_website->pages = array(
+$myo->favorite_website->pages = [
 	5738 => new stdClass(),
-);
+];
 $myo->favorite_website->pages[5738]->name = 'Final Fantasy X';
 $myo->favorite_website->pages[5738]->ID = 5738;
-$myo->favorite_website->pages[5738]->stats = array(
+$myo->favorite_website->pages[5738]->stats = [
 	'played' => 39,
 	'owned' => 31,
 	'finished' => 30,
 	'wishlist' => 3,
 	'great' => TRUE,
-);
+];
 $myo->favorite_website->pages[5738]->score = 8.2;
-$myo->favorite_website->pages[5738]->elephants = array();
-$myo->favorite_website->pages[5738]->discussion = array(
+$myo->favorite_website->pages[5738]->elephants = [];
+$myo->favorite_website->pages[5738]->discussion = [
 	'1249598182' => new stdClass(),
 	//'5387782357' => new stdClass(),
-);
+];
 $myo->favorite_website->pages[5738]->discussion['1249598182']
 	->ID = '1249598182';
 $myo->favorite_website->pages[5738]->discussion['1249598182']
@@ -62,9 +62,9 @@ $myo->favorite_website->pages[5738]->discussion['1249598182']
 $myo->favorite_website->pages[5738]->discussion['1249598182']
 	->likes = 4;
 $myo->favorite_website->pages[5738]->discussion['1249598182']
-	->replies = array(
+	->replies = [
 		'158978951' => new stdClass()
-	);
+	];
 $myo->favorite_website->pages[5738]->discussion['1249598182']->replies['158978951']->ID = '158978951';
 $myo->favorite_website->pages[5738]->discussion['1249598182']->replies['158978951']->user_id = 91;
 $myo->favorite_website->pages[5738]->discussion['1249598182']->replies['158978951']->user_name = 'Nodley';
@@ -73,29 +73,29 @@ $myo->favorite_website->pages[5738]->discussion['1249598182']->replies['15897895
 
 $myo->favorite_website->pages[5738]->page_created_by = $myo->favorite_website->users[13];
 
-$myo->favorite_website->pages[5738]->series = array(
+$myo->favorite_website->pages[5738]->series = [
 	19294 => new stdClass(),
-);
+];
 $myo->favorite_website->pages[5738]->series[19294]->ID = 19294;
 $myo->favorite_website->pages[5738]->series[19294]->name = 'Final Fantasy';
-$myo->favorite_website->pages[5738]->series[19294]->elements = array(
+$myo->favorite_website->pages[5738]->series[19294]->elements = [
 	114098 => new stdClass(),
-);
+];
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->ID = 114098;
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->name = 'Final Fantasy VII';
-$myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters = array(
+$myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters = [
 	142098 => new stdClass(),
-);
+];
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->ID = 142098;
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->name = 'Tifa Lockhart';
-$myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies = array(
+$myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies = [
 	1294819124 => new stdClass(),
-);
+];
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies[1294819124]->ID = 1294819124;
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies[1294819124]->name = 'Final Fantasy VII: Advent Children';
-$myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies[1294819124]->directors = array(
+$myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies[1294819124]->directors = [
 	124098 => new stdClass(),
-);
+];
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies[1294819124]->directors[124098]->ID = 124098;
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies[1294819124]->directors[124098]->name = 'Tetsuya Nomura';
 $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters[142098]->movies[1294819124]->directors[124098]->birth_place = new stdClass();
@@ -109,27 +109,27 @@ $myo->favorite_website->pages[5738]->series[19294]->elements[114098]->characters
 
 
 
-ivd($myo, 'test #2: most often occurring use-case', array(
+ivd($myo, 'test #2: most often occurring use-case', [
 	//'max_depth' => 11,
 	'start_collapsed'	=> TRUE,
 	'color'	=> $color_mode,
-));
+]);
 
 
 // test: return to variable instead of print.
-$ivd = ivd($myo, NULL, array(
+$ivd = ivd($myo, NULL, [
 	'return' => true,
 	'color' => $color_mode,
-));
+]);
 
 echo sprintf(
 	'<div style="%s">',
 	($is_responsive   ? 'max-width: 300px;'   : '')
 );
-ivd($ivd, NULL, array(
+ivd($ivd, NULL, [
 	'indent' => 4,
 	'color' => $color_mode,
-));
+]);
 echo '</div>';
 
 qvd($myo, 'simple dump version');
