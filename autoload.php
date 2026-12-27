@@ -62,3 +62,54 @@ if (function_exists('qvd')) {
 	}
 }
 
+
+
+
+
+
+
+if (function_exists('qvd')) {
+	trigger_error(
+		'"qvd" function already exists. Could not add shortcut.',
+		E_USER_WARNING
+	);
+
+} else {
+	/**
+	 * Escape a given variable for rendering output in an HTML environment.
+	 *
+	 * @since 1.4.0
+	 *
+	 * @param mixed $var
+	 *   Any scalar; any string, numeric or boolean value.
+	 *
+	 * @return string
+	 *   Returns an encoded, render-safe string. Returns an empty string for unsupported variable types.
+	 */
+	function ivd_e( mixed $var ): string {
+
+		switch (TRUE) {
+			case is_bool($var): {
+				return $var   ? 'true'   : 'false';
+			}
+
+			case is_numeric($var): {
+				return (string) $var;
+			}
+
+			case is_string($var): {
+				return htmlspecialchars(
+					$var,
+					ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401,
+					System::ENCODING_UTF8,
+					FALSE
+				);
+			}
+
+			default: {
+				return '';
+			}
+		}
+	}
+}
+

@@ -69,7 +69,7 @@ class Tree {
 
 		// normalize config.
 		if (!isset($config)) {
-			$config = array();
+			$config = [];
 		}
 
 		// [return].
@@ -82,12 +82,12 @@ class Tree {
 
 
 		// [color].
-		$valid = array(
+		$valid = [
 			self::COLOR_MODE_ALL,
 			self::COLOR_MODE_LINK,
 			self::COLOR_MODE_BOX,
 			self::COLOR_MODE_NONE,
-		);
+		];
 		if (
 			!array_key_exists('color', $config)
 		||	!in_array($config['color'], $valid)
@@ -159,36 +159,36 @@ class Tree {
 	 */
 	public function render() {
 
-		$classes = array('ivd__tree  ivd--dismissable');
+		$classes = ['ivd__tree  ivd--dismissable'];
 		$style = '';
 
 		if ($this->plz_start_collapsed) {
-			array_push($classes, 'ivd--start-collapsed');
+			$classes[] = 'ivd--start-collapsed';
 		}
 
 		if (isset($this->z_index)) {
 			$style = sprintf('z-index: %d;', $this->z_index);
 		}
 
-		return sprintf(
-			'<div class="%s"
-				data-ivd-color-mode="%s"
-				data-ivd-indent-level="%d"
-				style="%s"
+		return strtr(
+			'<div class="__class"
+				data-ivd-color-mode="__colormode"
+				data-ivd-indent-level="__indentlevel"
+				style="__style"
 			>'
 		.		'<span class="ivd__dismiss">&times;</span>'
 		.		'<span class="ivd__z-indexer-start"
 					title="Adjust z-index"
 				>z</span>'
-		.		'<div class="ivd__root-wrapper">%s</div>'
-		.	'</div><!-- /.ivd__tree -->',
+		.		'<div class="ivd__root-wrapper">__root</div>'
+		.	'</div><!-- /.ivd__tree -->', [
 
-			implode('  ', $classes),
-			$this->color_mode,
-			$this->indent,
-			$style,
-			$this->root->render()
-		);
+			'__class'		=> implode('  ', $classes),
+			'__colormode'	=> ivd_e($this->color_mode),
+			'__indentlevel'	=> ivd_e($this->indent),
+			'__style'		=> $style,
+			'__root'		=> $this->root->render()
+		]);
 	}
 
 
