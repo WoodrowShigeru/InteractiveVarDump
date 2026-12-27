@@ -1,12 +1,11 @@
 <?php
 
-// namespace InteractiveVarDump;
+namespace InteractiveVarDump;
 
-// use ReflectionObject;
+use ReflectionObject;
 //
-// decision: since we are not using namespaces, we don't use this alias either.
-//   It only triggers a "The use statement with non-compound name %s has no
-//   effect" warning, anyway.
+// decision: since we are not using namespaces other than the default global one, we don't need to
+//   use this alias either.
 
 
 /**

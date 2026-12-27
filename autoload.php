@@ -6,24 +6,40 @@
  * @author Rafael Cieslik <woodrow.shigeru@gmx.net>
  */
 
+
+use InteractiveVarDump\Ivd;
+use InteractiveVarDump\Tree;
+
+
 // TODO  new insight: this ↓ first function is wrong. I don't need to manually do what vendor/autoload.php is already doing. This autoload.php wrapper – solely there to add the shorthands – should merely require `./vendor/autoload.php`.
 
+ini_set('display_errors', 1);		// temp.
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+
+require_once str_replace('/', DIRECTORY_SEPARATOR, __DIR__ .'/vendor/autoload.php');
+
+print_r(class_exists(Tree::class));
+
+
 // autoloader magic.
-spl_autoload_register(function($class) {
+// spl_autoload_register(function($class) {
 
-	$file = str_replace('\\', DIRECTORY_SEPARATOR, $class);
-	$file = implode(DIRECTORY_SEPARATOR, array(
-		dirname(__FILE__),
-		'classes',
-		$class .'.class.php',
-	));
+// 	$file = str_replace('\\', DIRECTORY_SEPARATOR, $class);
+// 	$file = implode(DIRECTORY_SEPARATOR, array(
+// 		dirname(__FILE__),
+// 		'classes',
+// 		$class .'.class.php',
+// 	));
 
-	if (file_exists($file)) {
-		require_once $file;
-	}
-});
+// 	if (file_exists($file)) {
+// 		require_once $file;
+// 	}
+// });
 
 
+// conflict with another package.
 if (function_exists('ivd')) {
 	trigger_error(
 		'"ivd" function already exists. Could not initialize InteractiveVarDump.',
@@ -45,7 +61,7 @@ if (function_exists('ivd')) {
 	 */
 	function ivd( ...$args ) {
 
-		return IVD::dump(...$args);
+		return Ivd::dump(...$args);
 	}
 }  // end of ( ivd didn't exist yet )
 
@@ -72,7 +88,7 @@ if (function_exists('qvd')) {
 	 */
 	function qvd( ...$args ) {
 
-		IVD::simple(...$args);
+		Ivd::simple(...$args);
 	}
 }
 

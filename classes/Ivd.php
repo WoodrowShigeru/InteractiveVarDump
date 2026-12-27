@@ -1,6 +1,6 @@
 <?php
 
-// namespace InteractiveVarDump;
+namespace InteractiveVarDump;
 
 
 /**
@@ -8,5 +8,5 @@
  *
  * @since version 1.3.1
  */
-class IVD extends InteractiveVarDump {}
+class Ivd extends InteractiveVarDump {}
 

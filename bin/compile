@@ -15,7 +15,7 @@ fi
 
 rm -rf dist/*
 
-sass -s compressed scss/style.scss css/style.min.css
+sass --silence-deprecation=import -s compressed scss/style.scss css/style.min.css
 
 cp -pR LICENSE README*.* CHANGELOG.md autoload.php vendor css js classes dist/
 

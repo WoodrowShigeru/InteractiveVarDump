@@ -1,6 +1,9 @@
 <?php
 
 
+/**
+ * Solely for testing; just put it with the regular classes.
+ */
 class MyProduct {
 	private $ID = NULL;
 	private $title = NULL;
