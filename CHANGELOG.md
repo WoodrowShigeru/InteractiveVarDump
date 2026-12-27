@@ -1,7 +1,7 @@
 
 # Change Log
 
-## 1.3.4-dev
+## 1.3.4-dev / 1.4.0-dev
 *(ø)*
 
 * todo: escape values. This example string breaks the layout … and frankly, also the tree DOM, naturally.
