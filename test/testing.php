@@ -1,17 +1,11 @@
 <?php
-// http://localhost/ivd/testing.php
-//
-// Download latest repository release
-// and unpack it here, then manually
-// require its autoload.php (see below).
+// http://treehouse.local:8080/ivd-testing/testing.php
 // ------------------------------------
 
-// PLAN  (NEXTs):
-//
-// - → Vagrant.  Get rid of LAMP.
-// - use synced folders instead of symbolic links from /var/www/… to ~/work/.
-
 // TODO  consider setting up a separate vagrant machine-- Nay, multiple ones, solely dedicated to testing IVD in different PHP versions.
+
+
+use InteractiveVarDump\Ivd;
 
 
 error_reporting(E_ALL);
@@ -70,7 +64,7 @@ if (!in_array($color_mode, $valid_color_modes)) {
 	<?php
 // ----------------
 // testing the class method way to call it.
-IVD::dump('easy text', "test #1", array(
+Ivd::dump('easy text', "test #1", array(
 	'color' => $color_mode,
 ));
 

@@ -6,7 +6,6 @@
  * @author Rafael Cieslik <woodrow.shigeru@gmx.net>
  */
 
-
 use InteractiveVarDump\Ivd;
 use InteractiveVarDump\Tree;
 
@@ -20,7 +19,7 @@ error_reporting(E_ALL);
 
 require_once str_replace('/', DIRECTORY_SEPARATOR, __DIR__ .'/vendor/autoload.php');
 
-print_r(class_exists(Tree::class));
+// print_r(class_exists(Tree::class));
 
 
 // autoloader magic.

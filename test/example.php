@@ -2,8 +2,10 @@
 
 // This is the file with which I made screenshots for the ReadMe.
 
-require_once "./1.3.2/autoload.php";
-require_once "./testing_MyProduct.class.php";
+use InteractiveVarDump\MyProduct;
+
+# require_once "./1.3.2/autoload.php";
+require_once "./latest/autoload.php";
 
 
 $user = new stdClass();
