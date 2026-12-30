@@ -7,7 +7,10 @@ let
 			},
 		},
 	},
-	debounced = {}
+	$body = $('body'),
+	debounced = {},
+	$clipboard = $('#ivd__clipboard_helper')
+//	has_clipboard_api = Boolean(navigator.clipboard)		// HTTPS only.
 ;
 
 /**
@@ -193,10 +196,23 @@ $(document)
 	})  // end of ( on-click key )
 
 
+	// copy value.
+	.on('click', '.ivd__copy-value', (ev) => {
+
+		let
+			value = $(ev.currentTarget).closest('.ivd__value-wrapper').find('.ivd__value').text()
+		;
+		$clipboard
+			.val(value)
+			.select()
+		;
+		document.execCommand('copy');
+	})
+
+
 	// start z-indexer (w/ new tree).
 	.on('click', '.ivd__z-indexer-start', (ev) => {
 		let
-			$body = $('body'),
 			$z_indexer = $('#ivd__z-indexer'),
 			$tree = $(ev.currentTarget).closest('.ivd__tree')
 		;
@@ -244,6 +260,15 @@ $(document)
 
 	.ready((ready_ev) => {
 
+		// inject clipboard helper.
+		if (!$clipboard.length) {
+			$body.append(
+				'<input type="text" id="ivd__clipboard_helper" tabindex="-1" />'
+			);
+			$clipboard = $('#ivd__clipboard_helper');
+		}
+
+
 		// build overhead controllers.
 		$('.ivd__tree').each((index, tree) => {
 			let
@@ -288,6 +313,10 @@ $(document)
 			if ($tree.is('.ivd--start-collapsed')) {
 				$tree.find('.ivd__controller:first').trigger('click');
 			}
+
+		//	if (has_clipboard_api) {
+		//		$tree.find('.ivd__copy-value').remove();
+		//	}
 
 		});  // end of ( init trees )
 

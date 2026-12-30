@@ -462,6 +462,36 @@
 }
 
 
+
+#ivd__clipboard_helper {
+	position: fixed;
+	z-index: 1;
+	right: 0;
+	bottom: 0;
+	overflow: hidden;
+	width: 1px;
+	padding: 0;
+	border: 0;
+	margin: 0;
+	background: none;
+	cursor: default;
+
+	&, &::selection {
+		background: none;
+		background-color: #efe5d0;
+		color: #efe5d5;
+
+		// apparently, some unpreventable auto-contrasting happens if the values are exactly the
+		// same.
+	}
+
+	&:focus {
+		outline: none !important;
+	}
+}
+
+
+
 #ivd__z-indexer {
 	position: fixed;
 	z-index: 999999999999999999999;

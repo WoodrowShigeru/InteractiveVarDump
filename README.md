@@ -169,6 +169,11 @@ Variable | Description
 
 　​
 
+* Note: copy-value does not include HTML-entities.
+
+
+　​
+
 ## Depencendies
 
 * PHP 8.5.14
