@@ -40,6 +40,10 @@ if (!in_array($color_mode, Tree::COLOR_MODES)) {
 			font-size: 16px;
 		}
 
+		html.tiny-fs {
+			font-size: 10px;
+		}
+
 		body {
 			min-width: 320px;
 			margin: 0;
@@ -59,6 +63,10 @@ if (!in_array($color_mode, Tree::COLOR_MODES)) {
 			<li>responsive: enable "responsive" mode.</li>
 			<li>color: either of [ `all`, `link`, `box`, `none` ] values.</li>
 		</ul>
+
+		<div class="button-group">
+			<button type="button" class="btn" id="butt_sim_badcssenv">Toggle: simulate bad CSS</button>
+		</div>
 
 		<hr />
 
@@ -177,5 +185,21 @@ include './testing-03.inc.php';
 
 ?>
 	</div>
+<script>
+	let root = document.querySelector('html');
+	let badenv_button = document.querySelector('#butt_sim_badcssenv');
+
+
+	// toggle tiny font.
+	badenv_button.addEventListener('click', (ev) => {
+
+		if (root.classList.contains('tiny-fs')) {
+			root.classList.remove('tiny-fs');
+
+		} else {
+			root.classList.add('tiny-fs');
+		}
+	});
+</script>
 </body>
 </html>
