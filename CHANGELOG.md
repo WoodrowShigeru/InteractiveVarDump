@@ -1,8 +1,8 @@
 
 # Change Log
 
-## 1.3.4-dev / 1.4.0-dev
-*(ø)*
+## 1.4.0
+*(2026-12-30)*
 
 * Upgraded to PHP 8.5.14 support.
 * Optimized autoloader logic, enabling namespaces.
@@ -11,7 +11,6 @@
 * Added `monospace` configuration directive.
 * Made dismiss/z-indexer buttons reachable by keyboard.
 * Added copy-value button for convenience.
-* -- (( 2026-12-30 ))
 
 
 　​
@@ -19,7 +18,7 @@
 ## 1.3.3
 *(2024-07-30)*
 
-This is the last version to support PHP 7.4 environments.
+**Note:** This is the last version to support PHP 7.4 environments.
 
 * Updated composer schema.
 * Made server-side manual test suite part of repository.
