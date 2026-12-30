@@ -348,6 +348,15 @@
 		}
 	}
 
+	&[data-ivd-color-mode="box"] .ivd__injected-notice-bubble {
+		background-color: $color-text;
+		border-color: $color-tree-bg;
+
+		&::after {
+			border-top-color: $color-text;
+		}
+	}
+
 	&.ivd--monospace {
 		font-family: 'DejaVu Sans Mono', monospace;
 

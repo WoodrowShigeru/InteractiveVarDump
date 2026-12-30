@@ -9,6 +9,8 @@
 * Escaped more.
 * Bugfix: more reliable and flexible font-size.
 * Added `monospace` configuration directive.
+* Made dismiss/z-indexer buttons reachable by keyboard.
+* Added copy-value button for convenience.
 * -- (( 2026-12-30 ))
 
 

@@ -182,10 +182,7 @@ $(document)
 				<div class="ivd__injected-notice-bubble">
 					<span class="ivd__injected-notice-text">${path}</span>
 					<span class="ivd__dismiss" tabindex="0">&times;</span>
-					<div class="ivd__btn-group">
-						<button type="button" class="ivd__btn">Unfunction</button>
-						<button type="button" class="ivd__btn">Second button</button>
-					</div>
+					<div class="ivd__btn-group"></div>
 				</div>
 			</div>`
 		);

@@ -148,7 +148,7 @@ Link | Functionality
 Optionally, you can add a configuration array as a third parameter for some light extra functionality.
 
 Option | Type | Default | Description
------- | ---- | ------- | -----------
+-------|------|---------|------------
 `return` | bool | `FALSE` | Set to `TRUE` in order to get the tree as a return value instead.
 `color` | string | `all` | If neither the key/value nor the link colorization is for you, you can deactivate those colors granularly: [ `all`, `link`, `box`, `none` ]. Does not affect z-indexer, alerts, buttons.
 `max_depth` | int | `10` | By default, a check for too deep nesting is implemented in order to prevent a fatal exception for circular object references. Modify the depth to your needs. Minimal value: `2`.
@@ -156,6 +156,15 @@ Option | Type | Default | Description
 `start_collapsed` | bool | `FALSE` | Will have the root-node collapsed on page-load.
 `z_index` | int\|numstring | - | Set a starting `z_index` CSS value on page-load.
 `monospace` | bool | `FALSE` | Optionally, use a monospace font. Sometimes makes string comparisons easier.
+
+
+　​
+
+Supported CSS properties:
+
+Variable | Description
+---------|------------
+`--ivd-font-size` | Set a base font-size.
 
 
 　​
