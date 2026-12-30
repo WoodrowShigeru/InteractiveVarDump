@@ -299,10 +299,12 @@
 	}
 
 	.ivd__injected-notice-bubble {
-		display: inline-flex;
-		column-gap: custom-rem(0.75);
+		display: inline-grid;
+		grid-template-rows: auto auto;
+		grid-template-columns: 1fr auto;
+		gap: custom-rem(0.75);
 		align-items: center;
-		padding: custom-rem(0.125)  custom-rem(0.5);
+		padding: custom-rem(0.125)  custom-rem(0.5)  custom-rem(0.5);
 		background-color: $color-notice;
 		border: 1px solid $color-notice;
 		border-radius: $border-radius;
@@ -316,6 +318,10 @@
 			bottom: -2 * $notice-base;
 			border: $notice-base solid transparent;
 			border-top-color: $color-notice;
+		}
+
+		.ivd__btn-group {
+			grid-column: 1 / 3;
 		}
 	}
 
@@ -405,6 +411,32 @@
 .ivd__label {
 	+ .ivd__form-control {
 		margin-top: custom-rem(0.5);
+	}
+}
+
+.ivd__btn-group {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: custom-rem(0.5);
+}
+
+.ivd__btn {
+	background-color: $color-button-bg;
+	color: $color-tree-bg;
+	padding: custom-rem(0.15) custom-rem(0.25);
+	font-size: custom-rem(0.75);
+	border: 1px outset $color-button-border;
+	border-radius: $border-radius;
+	cursor: pointer;
+
+	&:focus,
+	&:hover {
+		border-color: $color-button-hover-border;
+	}
+
+	&:active {
+		background-color: $color-button-hover-bg;
+		border-style: inset;
 	}
 }
 

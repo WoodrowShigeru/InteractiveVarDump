@@ -178,12 +178,16 @@ $(document)
 
 		// inject.
 		$prepend_here.prepend(
-			`<span class="ivd__injected-notice  ivd--dismissable">
-				<span class="ivd__injected-notice-bubble">
+			`<div class="ivd__injected-notice  ivd--dismissable">
+				<div class="ivd__injected-notice-bubble">
 					<span class="ivd__injected-notice-text">${path}</span>
 					<span class="ivd__dismiss">&times;</span>
-				</span>
-			</span>`
+					<div class="ivd__btn-group">
+						<button type="button" class="ivd__btn  ivd__copy-value">Copy value</button>
+						<button type="button" class="ivd__btn">Second button</button>
+					</div>
+				</div>
+			</div>`
 		);
 	})  // end of ( on-click key )
 
