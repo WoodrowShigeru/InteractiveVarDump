@@ -189,9 +189,10 @@ class Tree {
 				data-ivd-indent-level="––indentlevel"
 				style="––style"
 			>'
-		.		'<span class="ivd__dismiss">&times;</span>'
+		.		'<span class="ivd__dismiss" tabindex="0">&times;</span>'
 		.		'<span class="ivd__z-indexer-start"
 					title="Adjust z-index"
+					tabindex="0"
 				>z</span>'
 		.		'<div class="ivd__root-wrapper">––root</div>'
 		.	'</div><!-- /.ivd__tree -->', [

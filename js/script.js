@@ -181,7 +181,7 @@ $(document)
 			`<div class="ivd__injected-notice  ivd--dismissable">
 				<div class="ivd__injected-notice-bubble">
 					<span class="ivd__injected-notice-text">${path}</span>
-					<span class="ivd__dismiss">&times;</span>
+					<span class="ivd__dismiss" tabindex="0">&times;</span>
 					<div class="ivd__btn-group">
 						<button type="button" class="ivd__btn">Unfunction</button>
 						<button type="button" class="ivd__btn">Second button</button>
@@ -213,7 +213,7 @@ $(document)
 		if (!$z_indexer.length) {
 			$body.append(
 				`<div id="ivd__z-indexer" class="ivd--dismissable">
-					<span class="ivd__dismiss">&times;</span>
+					<span class="ivd__dismiss" tabindex="0">&times;</span>
 					<div class="ivd__z-indexer-fieldset"
 						title="Type or mousewheel"
 					>
