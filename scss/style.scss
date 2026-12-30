@@ -1,6 +1,34 @@
 
 @import "variables";
 
+
+/**
+ * Assign a CSS-variable-dependent value.
+ *
+ * Syntactic sugar to avoid writing a bunch of repetitive nonsense, just to achieve rem-like
+ * behavior for an element that is not root.
+ *
+ * @since 1.4.0
+ * @param num $size
+ * @param string $var
+ * @return rem value
+ */
+@function custom-rem( $size: 1, $var: --undefined ) {
+
+	$fallback: 20rem;
+
+	@if ($size == 1) {
+		@return var($var, $fallback);
+	}
+
+	@return calc(var($var, $fallback) * $size);
+}
+
+
+
+
+// -----------------------------------------------------------------------------
+
 // See for more info:
 // https://github.com/WoodrowShigeru/InteractiveVarDump/issues/1
 .ignorable-first-rule-due-to-utf8-bom-shenanigans {
@@ -24,7 +52,7 @@
 	height: auto;
 	padding: 0;
 	margin: 0;
-	font-size: calc(var(--ivd-font-size, 1rem) * 0.9);
+	font-size: custom-rem(0.9, --ivd-font-size);
 	line-height: 1.5;
 	vertical-align: baseline;
 	visibility: visible;
@@ -59,9 +87,9 @@
 	// written like this, with ampersand, or else the reset overwrites these values. See #resetBug.
 	& {
 		font-family: 'Verdana', 'Helvetica Neue', 'Helvetica', sans-serif;
-		font-size: var(--ivd-font-size, 1rem);
+		font-size: custom-rem(1, --ivd-font-size);
 		padding: $box-padding;
-		margin: var(--ivd-font-size, 1rem) 0;
+		margin: custom-rem(1, --ivd-font-size) 0;
 		background: $color-tree-bg;
 		box-shadow: 2px 2px 5px $color-tree-shade;
 		border-radius: $border-radius;
@@ -214,7 +242,7 @@
 	}
 
 	.ivd__value {
-		font-size: var(--ivd-font-size, 1rem);
+		font-size: custom-rem(1, --ivd-font-size);
 		margin: 0 1px;
 	}
 
@@ -265,15 +293,15 @@
 	.ivd__injected-notice {
 		display: block;
 		position: relative;
-		margin-top: calc(var(--ivd-font-size, 1rem) * 0.75);
+		margin-top: custom-rem(0.75, --ivd-font-size);
 		margin-bottom: $notice-base;
 	}
 
 	.ivd__injected-notice-bubble {
 		display: inline-flex;
-		column-gap: calc(var(--ivd-font-size, 1rem) * 0.75);
+		column-gap: custom-rem(0.75, --ivd-font-size);
 		align-items: center;
-		padding: calc(var(--ivd-font-size, 1rem) * 0.125)  calc(var(--ivd-font-size, 1rem) * 0.5);
+		padding: custom-rem(0.125, --ivd-font-size)  custom-rem(0.5, --ivd-font-size);
 		background-color: $color-notice;
 		border: 1px solid $color-notice;
 		border-radius: $border-radius;
@@ -328,7 +356,7 @@
 
 	width: 2 * $dismiss-base;
 	height: $dismiss-base;
-	font-size: calc(var(--ivd-font-size, 1rem) * 0.7);
+	font-size: custom-rem(0.7, --ivd-font-size);
 	line-height: $dismiss-base;
 	text-align: center;
 	font-weight: bold;
@@ -339,25 +367,25 @@
 
 
 .ivd__dismiss {
-	top: calc(var(--ivd-font-size, 1rem) * 0.25);
-	right: calc(var(--ivd-font-size, 1rem) * 0.25);
+	top: custom-rem(0.25, --ivd-font-size);
+	right: custom-rem(0.25, --ivd-font-size);
 }
 
 .ivd__z-indexer-start {
-	top: calc(var(--ivd-font-size, 1rem) * 1.5);
-	right: calc(var(--ivd-font-size, 1rem) * 0.25);
+	top: custom-rem(1.5, --ivd-font-size);
+	right: custom-rem(0.25, --ivd-font-size);
 }
 
 
 .ivd__form-control {
 	box-sizing: border-box;
 	width: 100%;
-	padding: calc(var(--ivd-font-size, 1rem) * 0.25);
+	padding: custom-rem(0.25, --ivd-font-size);
 }
 
 .ivd__label {
 	+ .ivd__form-control {
-		margin-top: calc(var(--ivd-font-size, 1rem) * 0.5);
+		margin-top: custom-rem(0.5, --ivd-font-size);
 	}
 }
 
@@ -378,7 +406,7 @@
 		// RESET YOU DAMN BLIP!
 		color: $color-tree-bg !important;
 		font-weight: bold !important;  // TODO  DOESN'T BOLD. I DON'T CARE.
-		font-size: 1rem !important;
+		font-size: custom-rem(1, --ivd-font-size) !important;
 	}
 
 	.ivd__dismiss:hover {
@@ -399,7 +427,7 @@
 
 		// FOR SNAKE'S SAKE, RESET!!
 		border: 1px solid gray;
-		font-size: 1rem !important;
+		font-size: custom-rem(1, --ivd-font-size) !important;
 		line-height: 1.5;
 		min-width: 100px;
 	}
