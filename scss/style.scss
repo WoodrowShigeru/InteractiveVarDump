@@ -14,7 +14,7 @@
  * @param string $var
  * @return rem value
  */
-@function custom-rem( $size: 1, $var: --undefined ) {
+@function custom-rem( $size: 1, $var: $default-css-var ) {
 
 	$fallback: 1rem;
 
@@ -53,7 +53,7 @@
 	height: auto;
 	padding: 0;
 	margin: 0;
-	font-size: custom-rem(0.9, --ivd-font-size);
+	font-size: custom-rem(0.9);
 	line-height: 1.5;
 	vertical-align: baseline;
 	visibility: visible;
@@ -88,9 +88,9 @@
 	// written like this, with ampersand, or else the reset overwrites these values. See #resetBug.
 	& {
 		font-family: 'Verdana', 'Helvetica Neue', 'Helvetica', sans-serif;
-		font-size: custom-rem(1, --ivd-font-size);
-		padding: custom-rem($box-padding-factor, --ivd-font-size);
-		margin: custom-rem(1, --ivd-font-size) 0;
+		font-size: custom-rem(1);
+		padding: custom-rem($box-padding-factor);
+		margin: custom-rem(1) 0;
 		background: $color-tree-bg;
 		box-shadow: 2px 2px 5px $color-tree-shade;
 		border-radius: $border-radius;
@@ -243,7 +243,7 @@
 	}
 
 	.ivd__value {
-		font-size: custom-rem(1, --ivd-font-size);
+		font-size: custom-rem(1);
 		margin: 0 1px;
 	}
 
@@ -294,15 +294,15 @@
 	.ivd__injected-notice {
 		display: block;
 		position: relative;
-		margin-top: custom-rem(0.75, --ivd-font-size);
+		margin-top: custom-rem(0.75);
 		margin-bottom: $notice-base;
 	}
 
 	.ivd__injected-notice-bubble {
 		display: inline-flex;
-		column-gap: custom-rem(0.75, --ivd-font-size);
+		column-gap: custom-rem(0.75);
 		align-items: center;
-		padding: custom-rem(0.125, --ivd-font-size)  custom-rem(0.5, --ivd-font-size);
+		padding: custom-rem(0.125)  custom-rem(0.5);
 		background-color: $color-notice;
 		border: 1px solid $color-notice;
 		border-radius: $border-radius;
@@ -326,7 +326,7 @@
 
 	.ivd__injected-notice .ivd__dismiss {
 		position: static;
-		width: custom-rem($dismiss-base-factor, --ivd-font-size);
+		width: custom-rem($dismiss-base-factor);
 
 		&:hover {
 			border-color: $color-tree-bg;
@@ -355,10 +355,10 @@
 	// reset nonsense!
 	box-sizing: content-box !important;
 
-	width: custom-rem(2 * $dismiss-base-factor, --ivd-font-size);
-	height: custom-rem($dismiss-base-factor, --ivd-font-size);
-	font-size: custom-rem(0.7, --ivd-font-size);
-	line-height: custom-rem($dismiss-base-factor, --ivd-font-size);
+	width: custom-rem(2 * $dismiss-base-factor);
+	height: custom-rem($dismiss-base-factor);
+	font-size: custom-rem(0.7);
+	line-height: custom-rem($dismiss-base-factor);
 	text-align: center;
 	font-weight: bold;
 	border-radius: $border-radius;
@@ -368,25 +368,25 @@
 
 
 .ivd__dismiss {
-	top: custom-rem(0.25, --ivd-font-size);
-	right: custom-rem(0.25, --ivd-font-size);
+	top: custom-rem(0.25);
+	right: custom-rem(0.25);
 }
 
 .ivd__z-indexer-start {
-	top: custom-rem(1.5, --ivd-font-size);
-	right: custom-rem(0.25, --ivd-font-size);
+	top: custom-rem(1.5);
+	right: custom-rem(0.25);
 }
 
 
 .ivd__form-control {
 	box-sizing: border-box;
 	width: 100%;
-	padding: custom-rem(0.25, --ivd-font-size);
+	padding: custom-rem(0.25);
 }
 
 .ivd__label {
 	+ .ivd__form-control {
-		margin-top: custom-rem(0.5, --ivd-font-size);
+		margin-top: custom-rem(0.5);
 	}
 }
 
@@ -401,13 +401,13 @@
 	color: $color-tree-bg;
 	background: linear-gradient(0deg, $color-value-wrapper, $color-value);
 	width: 150px;
-	padding: custom-rem($box-padding-factor, --ivd-font-size);
+	padding: custom-rem($box-padding-factor);
 
 	.ivd__dismiss {
 		// RESET YOU DAMN BLIP!
 		color: $color-tree-bg !important;
 		font-weight: bold !important;  // TODO  DOESN'T BOLD. I DON'T CARE.
-		font-size: custom-rem(1, --ivd-font-size) !important;
+		font-size: custom-rem(1) !important;
 	}
 
 	.ivd__dismiss:hover {
@@ -428,7 +428,7 @@
 
 		// FOR SNAKE'S SAKE, RESET!!
 		border: 1px solid gray;
-		font-size: custom-rem(1, --ivd-font-size) !important;
+		font-size: custom-rem(1) !important;
 		line-height: 1.5;
 		min-width: 100px;
 	}
