@@ -6,13 +6,16 @@
 
 * Upgraded to PHP 8.5.14 support.
 * Escaped more.
-* -- (( 2026-12-27 ))
+* Bugfix: more reliable and flexible font-size.
+* -- (( 2026-12-30 ))
 
 
 　​
 
 ## 1.3.3
 *(2024-07-30)*
+
+This is the last version to support PHP 7.4 environments.
 
 * Updated composer schema.
 * Made server-side manual test suite part of repository.
