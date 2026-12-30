@@ -148,6 +148,16 @@ ivd(NULL, "null must still work");
 
 // ----------------
 
+
+ivd([
+	'A' => 'be168106e26360abf4d1',
+	'B' => 'b44e105d9db1a4ca8ce1',
+
+], "monospace test on the side", ['monospace' => TRUE]);
+
+
+// ----------------
+
 $myo = [
 	'filligreen',
 	'0' => 'but this is something else.',

@@ -87,7 +87,7 @@
 
 	// written like this, with ampersand, or else the reset overwrites these values. See #resetBug.
 	& {
-		font-family: 'Verdana', 'Helvetica Neue', 'Helvetica', sans-serif;
+		font-family: $font-family-base;
 		font-size: custom-rem(1);
 		padding: custom-rem($box-padding-factor);
 		margin: custom-rem(1) 0;
@@ -339,6 +339,24 @@
 
 		&::after {
 			border-top-color: $color-tree-bg;
+		}
+	}
+
+	&.ivd--monospace {
+		font-family: 'DejaVu Sans Mono', monospace;
+
+		.ivd__overhead {
+			font-family: $font-family-base;
+		}
+
+		.ivd__key {
+			&::before {
+				content: "[";
+			}
+
+			&::after {
+				content: "]";
+			}
 		}
 	}
 

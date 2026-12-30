@@ -5,8 +5,10 @@
 *(ø)*
 
 * Upgraded to PHP 8.5.14 support.
+* Optimized autoloader logic, enabling namespaces.
 * Escaped more.
 * Bugfix: more reliable and flexible font-size.
+* Added `monospace` configuration directive.
 * -- (( 2026-12-30 ))
 
 

@@ -57,6 +57,12 @@ class Tree {
 	 */
 	private ?int $z_index = NULL;
 
+	/**
+	 * @var bool $plz_monospace
+	 *   Whether to use a monospace font.
+	 */
+	private bool $plz_monospace = FALSE;
+
 
 
 	//=============== CONSTRUCTOR ===============//
@@ -80,10 +86,7 @@ class Tree {
 		}
 
 		// [return].
-		if (
-			!array_key_exists('return', $config)
-		||	!is_bool($config['return'])
-		) {
+		if (!is_bool($config['return']  ?? NULL)) {
 			$config['return'] = FALSE;
 		}
 
@@ -95,18 +98,14 @@ class Tree {
 			self::COLOR_MODE_BOX,
 			self::COLOR_MODE_NONE,
 		];
-		if (
-			!array_key_exists('color', $config)
-		||	!in_array($config['color'], $valid)
-		) {
+		if (!in_array($config['color']  ?? NULL, $valid)) {
 			$config['color'] = 'all';
 		}
 
 
 		// [max_depth].
 		if (
-			!array_key_exists('max_depth', $config)
-		||	!is_integer($config['max_depth'])
+			!is_integer($config['max_depth']  ?? NULL)
 		||	($config['max_depth'] < 1)
 		) {
 			$config['max_depth'] = 10;
@@ -115,8 +114,7 @@ class Tree {
 
 		// [indent].
 		if (
-			!array_key_exists('indent', $config)
-		||	!is_integer($config['indent'])
+			!is_integer($config['indent']  ?? NULL)
 		||	($config['indent'] < 1)
 		||	($config['indent'] > 20)
 		) {
@@ -125,10 +123,7 @@ class Tree {
 
 
 		// [start_collapsed].
-		if (
-			!array_key_exists('start_collapsed', $config)
-		||	!is_bool($config['start_collapsed'])
-		) {
+		if (!is_bool($config['start_collapsed']  ?? NULL)) {
 			$config['start_collapsed'] = FALSE;
 		}
 
@@ -138,8 +133,14 @@ class Tree {
 			$config['z_index'] = (int) $config['z_index'];
 
 			if (is_integer($config['z_index'])) {
-				$this->z_index	= $config['z_index'];
+				$this->z_index = $config['z_index'];
 			}
+		}
+
+
+		// [monospace].
+		if (!is_bool($config['monospace']  ?? NULL)) {
+			$config['monospace'] = FALSE;
 		}
 
 
@@ -148,6 +149,7 @@ class Tree {
 		$this->color_mode	= $config['color'];
 
 		$this->plz_start_collapsed	= $config['start_collapsed'];
+		$this->plz_monospace		= $config['monospace'];
 
 		$this->root = new Node($subject, $this->max_depth, 0);
 	}
@@ -171,6 +173,10 @@ class Tree {
 
 		if ($this->plz_start_collapsed) {
 			$classes[] = 'ivd--start-collapsed';
+		}
+
+		if ($this->plz_monospace) {
+			$classes[] = 'ivd--monospace';
 		}
 
 		if (isset($this->z_index)) {
