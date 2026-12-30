@@ -144,6 +144,8 @@ ivd([
 
 
 ivd(NULL, "null must still work");
+ivd(new stdClass(), "empty object");
+ivd([], "empty array");
 
 
 // ----------------

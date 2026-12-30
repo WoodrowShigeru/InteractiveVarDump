@@ -340,7 +340,7 @@
 	}
 
 	&[data-ivd-color-mode="none"] .ivd__injected-notice-bubble {
-		background-color: none;
+		background-color: transparent;
 		border-color: $color-tree-bg;
 
 		&::after {
@@ -425,6 +425,7 @@
 	color: $color-tree-bg;
 	padding: custom-rem(0.15) custom-rem(0.25);
 	font-size: custom-rem(0.75);
+	line-height: 1.15;
 	border: 1px outset $color-button-border;
 	border-radius: $border-radius;
 	cursor: pointer;
@@ -437,6 +438,17 @@
 	&:active {
 		background-color: $color-button-hover-bg;
 		border-style: inset;
+	}
+}
+
+
+.ivd__value-wrapper {
+	.ivd__btn-group {
+		margin-left: custom-rem(1);
+	}
+
+	&:not(:hover) .ivd__btn-group {
+		display: none;
 	}
 }
 

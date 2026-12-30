@@ -183,12 +183,16 @@ $(document)
 					<span class="ivd__injected-notice-text">${path}</span>
 					<span class="ivd__dismiss">&times;</span>
 					<div class="ivd__btn-group">
-						<button type="button" class="ivd__btn  ivd__copy-value">Copy value</button>
+						<button type="button" class="ivd__btn">Unfunction</button>
 						<button type="button" class="ivd__btn">Second button</button>
 					</div>
 				</div>
 			</div>`
 		);
+		//
+		// unused buttons would have such HTML:
+		// <button type="button" class="ivd__btn  ivd__copy-value">Copy value</button>
+
 	})  // end of ( on-click key )
 
 

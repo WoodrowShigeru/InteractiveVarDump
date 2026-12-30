@@ -243,7 +243,7 @@ class Node {
 
 		if (!$length) {
 			return sprintf(
-				'<span class="ivd__scalar  ivd__value-wrapper  ivd--inline">'
+				'<span class="ivd__value-wrapper  ivd--inline">'
 			.		'object(%s) (0) '
 			.		'<span class="ivd--noncolor">{}</span>'
 			.	'</span>',
@@ -413,7 +413,12 @@ class Node {
 
 
 		return sprintf(
-			'<span class="ivd__scalar  ivd__value-wrapper  ivd--inline">%s</span>',
+			'<span class="ivd__scalar  ivd__value-wrapper  ivd--inline">'
+		.		'%s'
+		.		'<span class="ivd__btn-group">'
+		.			'<button type="button" class="ivd__btn  ivd__copy-value">Copy</button>'
+		.		'</span>'
+		.	'</span>',
 			ivd_raw($out)
 		);
 	}
