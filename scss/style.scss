@@ -9,13 +9,14 @@
  * behavior for an element that is not root.
  *
  * @since 1.4.0
+ *
  * @param num $size
  * @param string $var
  * @return rem value
  */
 @function custom-rem( $size: 1, $var: --undefined ) {
 
-	$fallback: 20rem;
+	$fallback: 1rem;
 
 	@if ($size == 1) {
 		@return var($var, $fallback);
@@ -88,7 +89,7 @@
 	& {
 		font-family: 'Verdana', 'Helvetica Neue', 'Helvetica', sans-serif;
 		font-size: custom-rem(1, --ivd-font-size);
-		padding: $box-padding;
+		padding: custom-rem($box-padding-factor, --ivd-font-size);
 		margin: custom-rem(1, --ivd-font-size) 0;
 		background: $color-tree-bg;
 		box-shadow: 2px 2px 5px $color-tree-shade;
@@ -325,7 +326,7 @@
 
 	.ivd__injected-notice .ivd__dismiss {
 		position: static;
-		width: $dismiss-base;
+		width: custom-rem($dismiss-base-factor, --ivd-font-size);
 
 		&:hover {
 			border-color: $color-tree-bg;
@@ -354,10 +355,10 @@
 	// reset nonsense!
 	box-sizing: content-box !important;
 
-	width: 2 * $dismiss-base;
-	height: $dismiss-base;
+	width: custom-rem(2 * $dismiss-base-factor, --ivd-font-size);
+	height: custom-rem($dismiss-base-factor, --ivd-font-size);
 	font-size: custom-rem(0.7, --ivd-font-size);
-	line-height: $dismiss-base;
+	line-height: custom-rem($dismiss-base-factor, --ivd-font-size);
 	text-align: center;
 	font-weight: bold;
 	border-radius: $border-radius;
@@ -400,7 +401,7 @@
 	color: $color-tree-bg;
 	background: linear-gradient(0deg, $color-value-wrapper, $color-value);
 	width: 150px;
-	padding: $box-padding;
+	padding: custom-rem($box-padding-factor, --ivd-font-size);
 
 	.ivd__dismiss {
 		// RESET YOU DAMN BLIP!
