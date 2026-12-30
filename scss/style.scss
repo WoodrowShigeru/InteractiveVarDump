@@ -24,7 +24,7 @@
 	height: auto;
 	padding: 0;
 	margin: 0;
-	font-size: 0.9rem;
+	font-size: calc(var(--ivd-font-size, 1rem) * 0.9);
 	line-height: 1.5;
 	vertical-align: baseline;
 	visibility: visible;
@@ -59,8 +59,9 @@
 	// written like this, with ampersand, or else the reset overwrites these values. See #resetBug.
 	& {
 		font-family: 'Verdana', 'Helvetica Neue', 'Helvetica', sans-serif;
+		font-size: var(--ivd-font-size, 1rem);
 		padding: $box-padding;
-		margin: 1rem 0;
+		margin: var(--ivd-font-size, 1rem) 0;
 		background: $color-tree-bg;
 		box-shadow: 2px 2px 5px $color-tree-shade;
 		border-radius: $border-radius;
@@ -213,7 +214,7 @@
 	}
 
 	.ivd__value {
-		font-size: 1rem;
+		font-size: var(--ivd-font-size, 1rem);
 		margin: 0 1px;
 	}
 
@@ -262,18 +263,17 @@
 	}
 
 	.ivd__injected-notice {
-
 		display: block;
 		position: relative;
-		margin-top: 0.75rem;
+		margin-top: calc(var(--ivd-font-size, 1rem) * 0.75);
 		margin-bottom: $notice-base;
 	}
 
 	.ivd__injected-notice-bubble {
 		display: inline-flex;
-		column-gap: 0.75rem;
+		column-gap: calc(var(--ivd-font-size, 1rem) * 0.75);
 		align-items: center;
-		padding: 0.125rem 0.5rem;
+		padding: calc(var(--ivd-font-size, 1rem) * 0.125)  calc(var(--ivd-font-size, 1rem) * 0.5);
 		background-color: $color-notice;
 		border: 1px solid $color-notice;
 		border-radius: $border-radius;
@@ -328,7 +328,7 @@
 
 	width: 2 * $dismiss-base;
 	height: $dismiss-base;
-	font-size: 0.7rem;
+	font-size: calc(var(--ivd-font-size, 1rem) * 0.7);
 	line-height: $dismiss-base;
 	text-align: center;
 	font-weight: bold;
@@ -339,25 +339,25 @@
 
 
 .ivd__dismiss {
-	top: 0.25rem;
-	right: 0.25rem;
+	top: calc(var(--ivd-font-size, 1rem) * 0.25);
+	right: calc(var(--ivd-font-size, 1rem) * 0.25);
 }
 
 .ivd__z-indexer-start {
-	top: 1.5rem;
-	right: 0.25rem;
+	top: calc(var(--ivd-font-size, 1rem) * 1.5);
+	right: calc(var(--ivd-font-size, 1rem) * 0.25);
 }
 
 
 .ivd__form-control {
 	box-sizing: border-box;
 	width: 100%;
-	padding: 0.25rem;
+	padding: calc(var(--ivd-font-size, 1rem) * 0.25);
 }
 
 .ivd__label {
 	+ .ivd__form-control {
-		margin-top: 0.5rem;
+		margin-top: calc(var(--ivd-font-size, 1rem) * 0.5);
 	}
 }
 

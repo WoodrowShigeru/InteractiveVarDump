@@ -36,12 +36,20 @@ if (!in_array($color_mode, Tree::COLOR_MODES)) {
 	<title>IVD Testing</title>
 
 	<style type="text/css">
+		:root {
+			--ivd-font-size: 20px;
+		}
+
 		html {
 			font-size: 16px;
 		}
 
 		html.tiny-fs {
 			font-size: 10px;
+		}
+
+		html.tiny-fs #page {
+			font-size: 14px;
 		}
 
 		body {
@@ -185,7 +193,7 @@ include './testing-03.inc.php';
 
 ?>
 	</div>
-<script>
+<script class="ivd-testing-scripts">
 	let root = document.querySelector('html');
 	let badenv_button = document.querySelector('#butt_sim_badcssenv');
 

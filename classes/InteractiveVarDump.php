@@ -46,20 +46,18 @@ class InteractiveVarDump {
 
 			// apply necessary includes. Doesn't matter where in the DOM you are (in DEV environments).
 
-			echo '<style type="text/css">';
+			echo '<style type="text/css" class="ivd-styles">';
 				include $portablify($dir .'css/style.min.css');
 			echo '</style>';
 
-			echo '<script>';
-				include $portablify($dir .'js/jquery.js');
-			echo '</script>';
-
-			echo '<script>';
+			echo '<script class="ivd-scripts">';
+				include $portablify($dir .'js/jquery.min.js');
+				echo "\n";
 				include $portablify($dir .'js/debounce.min.js');
-			echo '</script>';
-
-			echo '<script>';
+				echo "\n";
 				include $portablify($dir .'js/script.js');
+				echo "\n";
+				echo 'jQuery.noConflict(true);';
 			echo '</script>';
 
 			static::$is_initialized = TRUE;
