@@ -6,7 +6,8 @@ An interactive alternative to PHP's native `var_dump()` function intended as a m
 It is interactive insofar as it lets you …
 
 * … collapse and expand the individual children of the tree.
-* … display the path of deep tree nodes by clicking on an array key or object property. Use triple-click for copy-n-paste.
+* … display the path of deep tree nodes by clicking on an array key or object property.
+* … copy scalar values with a convenient click.
 * … click on the Z button in the top right corner in order to adjust z-index on the fly. If, for example, a website element like a header bar is partially blocking the view. Type directly in the "z-indexer" box; hold <kbd>↑</kbd> or <kbd>↓</kbd>; or use the mousewheel while hovering over the box.
 
 ![Example dump](README__example-03.png)
@@ -169,7 +170,7 @@ Variable | Description
 
 　​
 
-* Note: copy-value does not include HTML-entities.
+* **Note:** copy-value does not include HTML-entities.
 
 
 　​
